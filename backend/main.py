@@ -116,7 +116,7 @@ async def fetch_expiring_markets(client: httpx.AsyncClient) -> list[dict]:
     try:
         r = await client.get(
             f"{GAMMA_API}/markets",
-            params={"active": "true", "closed": "false", "limit": 200},
+            params={"active": "true", "limit": 500},
             timeout=15,
         )
         r.raise_for_status()
